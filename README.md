@@ -42,10 +42,12 @@ The $2,550 difference points to order C. I’d check whether each tool call appl
 
 ## Public projects
 
-These earlier projects show the retrieval, model training and API work behind my current focus on agents.
+The first two projects work together. One produces a trace of each decision. The other tests it against an independent set of expectations. Both use fictional data.
 
 | Project | Where to start |
 | :--- | :--- |
+| [Invoice Review Agents](https://github.com/Leulassaminew/invoice-review-agents) | See how two LangGraph specialists use read-only MCP tools to flag a $1,200 discrepancy. Start with [the decision policy](https://github.com/Leulassaminew/invoice-review-agents/blob/main/review/policy.py). |
+| [Agent Trace Evals](https://github.com/Leulassaminew/agent-trace-evals) | Check whether a correct answer came from permitted actions and the right evidence. Inspect [the contract checks](https://github.com/Leulassaminew/agent-trace-evals/blob/main/trace_evals/checks.py) or run a deliberately failing example. |
 | [Conversational document search](https://github.com/Leulassaminew/RAG-q-and-a-bot-with-Streamlit-UI) | Follow `rag.py` from document splitting and MiniLM embeddings to Chroma retrieval and a Streamlit chat interface. |
 | [4-bit Llama 2 fine-tuning](https://github.com/Leulassaminew/gptq-finetune) | See how `finetune.py` trains LoRA adapters on a GPTQ-quantized 13B model, then explore the inference notebooks. |
 | [Document indexing with LlamaIndex](https://github.com/Leulassaminew/RAG-q-and-a-bot-using-llama_index-and-openAI) | Compare `store_vector_index.py` and `load_llama_index.py` to see how indexing is separated from chat. |
