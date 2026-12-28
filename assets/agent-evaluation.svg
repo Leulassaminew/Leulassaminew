@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="196" viewBox="0 0 880 196" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Two workflows, one independent evaluator</title>
+  <desc id="desc">Agent Trace Evals checks seven invoice cases and thirty policy cases. Both replays pass. Editing one invoice trace to include an unauthorized payment call blocks the modified run.</desc>
+  <rect width="880" height="196" rx="15" fill="#0d1b2b"/>
+  <g fill="none" stroke="#8da9c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M236 57H256Q266 57 266 67V129Q266 139 256 139H236M266 98H300M294 93L300 98L294 103"/>
+    <path d="M560 98H594M594 98V67Q594 57 604 57H622M594 98V129Q594 139 604 139H622M616 52L622 57L616 62M616 134L622 139L616 144"/>
+  </g>
+  <g stroke="#3e546e" fill="#192e44">
+    <rect x="22" y="23" width="214" height="68" rx="10"/>
+    <rect x="22" y="105" width="214" height="68" rx="10"/>
+    <rect x="302" y="45" width="258" height="106" rx="12" fill="#222842" stroke="#bfa5fc"/>
+    <rect x="624" y="23" width="234" height="68" rx="10" fill="#0e3033" stroke="#438479"/>
+    <rect x="624" y="105" width="234" height="68" rx="10" fill="#322b26" stroke="#9f7952"/>
+  </g>
+  <g text-anchor="middle" font-size="18" font-weight="bold">
+    <text x="129" y="54" font-size="17" fill="#72e3c4">Invoice Review Agents</text>
+    <text x="129" y="136" fill="#8bd2ff">PolicyGraph</text>
+    <text x="431" y="82" font-size="21" fill="#d3bcff">Agent Trace Evals</text>
+    <text x="741" y="54" fill="#72e3c4">Both replays pass</text>
+    <text x="741" y="136" fill="#ffca80">Modified run blocked</text>
+  </g>
+  <g text-anchor="middle" font-size="16" fill="#e1e9f1">
+    <text x="129" y="76">7 invoice cases</text>
+    <text x="129" y="158">30 policy cases</text>
+    <text x="431" y="107">Check tool calls, evidence</text>
+    <text x="431" y="128">and final decisions</text>
+    <text x="741" y="76">7 of 7 and 30 of 30</text>
+    <text x="741" y="158">One extra payment call</text>
+  </g>
+</svg>
