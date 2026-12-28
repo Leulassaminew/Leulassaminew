@@ -1,20 +1,37 @@
 # Leul Assaminew
 
-**Senior AI Engineer · Multi-agent systems · Enterprise automation**
+**Senior AI Engineer · Multi-agent systems, knowledge graphs and AI evaluation**
 
-I build AI agents that work across business systems. My starting point is to sit with the people doing the work and find out where they use judgment, which decisions follow rules, and what needs approval. Those answers shape how I design the system.
+I build AI agents that automate work across business systems. I work with the people who own a process to decide where agents can use judgment, where code must verify the facts and where a person needs to approve an action.
 
-I have **7+ years in software engineering and machine learning**. I’m based in Addis Ababa, Ethiopia (UTC+3), and have worked with distributed teams in the US and Europe.
+I have **7+ years in software engineering and machine learning** and have worked with distributed teams in the US and Europe. I’m based in Addis Ababa, Ethiopia (UTC+3) and open to remote roles or relocation.
 
-## Recent engineering work
+[LinkedIn](https://www.linkedin.com/in/leul-assaminew/) · [Email](mailto:leulassaminew98@gmail.com) · [Explore the code](#three-projects-you-can-run)
 
-- **Orchestration.** I built a Claude Code plugin with **45 reusable skills** that coordinate tool calls through the Model Context Protocol (MCP). I also turned specialist decision rules into automated sales audits that helped the team win new clients.
-- **Shared business definitions.** I designed a semantic layer and knowledge graph so agents can identify the same entity across systems and use the same definition of a metric.
-- **Performance.** I profiled model and tool calls, batched searches and ran independent requests concurrently. Median latency fell **48%, from 20.7 to 10.7 seconds**, in one agent benchmark.
-- **Evaluation.** I trace discrepancies from an answer back to tool arguments, permissions and source records, then turn recurring failures into regression tests.
+## Selected engineering work
+
+**Morpheus AI · Team project at [Atchai](https://www.atchai.com/ai-consulting)**
+
+I helped build and test how specialist agents retrieve information, call tools and hand off tasks. My contributions included embedding-based retrieval and model integration. A key design challenge was passing enough context for the next agent to verify a result while keeping its permissions limited to the task.
+
+**Enterprise AI · Current work in private repositories**
+
+- **Workflow automation.** I automated sales audits by coordinating specialist agents across business systems. This gave the team a repeatable way to turn findings into proposals for new clients.
+- **Shared business definitions.** I designed a semantic layer and knowledge graph so agents can recognize the same entity across sources and calculate metrics consistently.
+- **Reliability and speed.** I traced conflicting answers back to tool calls and source records, then turned recurring failures into regression tests. I reduced latency by batching searches and running independent requests in parallel.
+
+## Three projects you can run
+
+These independent projects use fictional data. The invoice and policy workflows both produce traces that the same evaluator can check.
+
+| Project | Engineering decision | Start here |
+| :--- | :--- | :--- |
+| [Invoice Review Agents](https://github.com/Leulassaminew/invoice-review-agents) | Two LangGraph agents read records in parallel through read-only MCP tools. A Python rule flags a $1,200 discrepancy when the warehouse receives 90 of the 100 units billed. | [Decision policy](https://github.com/Leulassaminew/invoice-review-agents/blob/main/review/policy.py) |
+| [Agent Trace Evals](https://github.com/Leulassaminew/agent-trace-evals) | A correct final answer can hide a forbidden tool call. Independent checks compare the actions, evidence and outcome against a written contract. | [Trace checks](https://github.com/Leulassaminew/agent-trace-evals/blob/main/trace_evals/checks.py) |
+| [PolicyGraph](https://github.com/Leulassaminew/knowledge-graph-rag) | In a RAG benchmark, filtering hybrid search by the policy in effect at purchase improved first-place retrieval from **7/20 to 17/20**. Direct lookup got **20/20** on this structured fixture set, so I made it the default. | [Five-method benchmark](https://github.com/Leulassaminew/knowledge-graph-rag/blob/main/benchmarks/results.md) |
 
 <details>
-<summary><strong>Example · How can two agents agree and both be wrong?</strong></summary>
+<summary><strong>Python example · How can two agents agree and both be wrong?</strong></summary>
 
 Two agents report $12,750 in completed orders. Both included a cancelled order. A test that only compares the two answers passes. Here’s a small Python example using fictional records and an independent check.
 
@@ -40,19 +57,14 @@ The $2,550 difference points to order C. I’d check whether each tool call appl
 
 </details>
 
-## Public projects
-
-The first two projects work together. One produces a trace of each decision. The other tests it against an independent set of expectations. Both use fictional data.
+<details>
+<summary><strong>Earlier work in retrieval, fine-tuning and forecasting</strong></summary>
 
 | Project | Where to start |
 | :--- | :--- |
-| [Invoice Review Agents](https://github.com/Leulassaminew/invoice-review-agents) | See how two LangGraph specialists use read-only MCP tools to flag a $1,200 discrepancy. Start with [the decision policy](https://github.com/Leulassaminew/invoice-review-agents/blob/main/review/policy.py). |
-| [Agent Trace Evals](https://github.com/Leulassaminew/agent-trace-evals) | Check whether a correct answer came from permitted actions and the right evidence. Inspect [the contract checks](https://github.com/Leulassaminew/agent-trace-evals/blob/main/trace_evals/checks.py) or run a deliberately failing example. |
 | [Conversational document search](https://github.com/Leulassaminew/RAG-q-and-a-bot-with-Streamlit-UI) | Follow `rag.py` from document splitting and MiniLM embeddings to Chroma retrieval and a Streamlit chat interface. |
 | [4-bit Llama 2 fine-tuning](https://github.com/Leulassaminew/gptq-finetune) | See how `finetune.py` trains LoRA adapters on a GPTQ-quantized 13B model, then explore the inference notebooks. |
 | [Document indexing with LlamaIndex](https://github.com/Leulassaminew/RAG-q-and-a-bot-using-llama_index-and-openAI) | Compare `store_vector_index.py` and `load_llama_index.py` to see how indexing is separated from chat. |
 | [Sales prediction API](https://github.com/Leulassaminew/xgboost-regressor-sales-prediction-api) | Trace a Flask `POST /predict` request through feature scaling and XGBoost inference in `main.py`. |
 
-**Open to senior AI engineering roles** with remote teams or relocation.
-
-[LinkedIn](https://www.linkedin.com/in/leul-assaminew/) · [leulassaminew98@gmail.com](mailto:leulassaminew98@gmail.com)
+</details>
