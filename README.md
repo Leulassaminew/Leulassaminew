@@ -1,43 +1,53 @@
 # Leul Assaminew
 
-**Senior AI Engineer · Multi-agent systems, knowledge graphs and LLM evaluation**
+**Senior AI Engineer · Multi-agent systems, enterprise automation and LLM evaluation**
 
-I build AI agents that automate workflows across business applications. I design how they share context and when they need human approval. My tests catch unauthorized actions even when the final answer looks right.
+I build AI agents that automate work across business systems. I lead technical delivery and write the Python services, MCP tools and React interfaces that let people check the evidence behind an answer.
 
-**7+ years in software engineering and machine learning**, including work with distributed teams in the US and Europe. Based in Addis Ababa, Ethiopia (UTC+3). Open to remote roles and relocation.
+7+ years of professional experience · Addis Ababa, Ethiopia (UTC+3) · Open to remote work and relocation
 
-[LinkedIn](https://www.linkedin.com/in/leul-assaminew/) · [Email](mailto:leulassaminew98@gmail.com) · [Explore the projects](#public-projects)
+[LinkedIn](https://www.linkedin.com/in/leul-assaminew/) · [Email](mailto:leulassaminew98@gmail.com) · [Explore the code](#public-projects) · [Run a failure case](#try-the-evaluator)
 
-## Selected professional work
+## Selected work
 
-**Morpheus AI · Team project at [Atchai](https://www.atchai.com/ai-consulting)**
+### [Leading a multi-agent platform in production](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)
 
-I helped integrate language models and embedding-based retrieval into a multi-agent workflow. I tested tool calls and handoffs so each agent could verify the previous step with limited permissions.
+I led development of a conversational platform that automated sales audits across business systems. The team used the findings to prepare proposals and win new clients.
 
-**Enterprise AI · Current work in private repositories**
+- **Architecture.** I built the orchestration layer in Python and FastAPI. A knowledge graph connects records across sources, and a semantic layer gives agents consistent definitions for business metrics.
+- **Reliability.** I built an evaluation harness to trace conflicting answers to source records, tool calls or generated text. I turned recurring failures into regression tests.
+- **Delivery.** I mentored engineers, built reusable Claude Code skills and reviewed code from multiple agents working in parallel.
 
-- **Workflow automation.** I automated sales audits by coordinating specialist agents across multiple platforms. The team used the findings to build proposals and win new clients.
-- **Knowledge architecture.** I designed a knowledge graph to connect records across systems and a semantic layer so agents calculate the same metric consistently.
-- **Reliability and performance.** I traced conflicting answers back to tool calls and source records, then turned recurring errors into regression tests. I reduced latency by batching searches and running independent calls in parallel.
+[Read how I handled conflicting answers, permissions and latency →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)
+
+### [Morpheus AI](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · Atchai team project
+
+I built task routing and structured handoffs between specialist agents. I integrated language models, embedding-based retrieval and tool calls so a specialist could pass supporting evidence along with its result. I tested delegation, context transfer and tool permissions to isolate where a multi-step request went wrong.
+
+[Read about my contribution →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · [Atchai’s public project context](https://www.atchai.com/ai-consulting)
 
 ## Public projects
 
-I built two workflows and an independent evaluator that checks tool calls, evidence and decisions. These are local experiments with fictional data.
+I built two workflows and an independent evaluator that checks both. These projects run locally on synthetic data. Each includes tests and a reproducible example.
 
-![Agent Trace Evals passes all seven invoice and thirty policy cases, then blocks an invoice replay containing an extra simulated payment call.](assets/agent-evaluation.svg)
+| Project | Engineering decision | Inspect the result |
+| --- | --- | --- |
+| [Invoice Review Agents](https://github.com/Leulassaminew/invoice-review-agents) | I let two LangGraph agents collect evidence through read-only MCP tools. A Python rule holds discrepancies for review. | Parallel reads cut median runtime by **44.5%** in [40 paired simulations](https://github.com/Leulassaminew/invoice-review-agents/blob/main/benchmarks/fixture/summary.json). [Restart test](https://github.com/Leulassaminew/invoice-review-agents/blob/main/tests/test_ledger.py) |
+| [Agent Trace Evals](https://github.com/Leulassaminew/agent-trace-evals) | I checked the actions an agent took as well as the answer it returned. | **7 correct decisions, 1 blocked release** after an extra simulated payment call. [Check the rule](https://github.com/Leulassaminew/agent-trace-evals/blob/main/trace_evals/checks.py) |
+| [PolicyGraph](https://github.com/Leulassaminew/knowledge-graph-rag) | I resolved the applicable policy version before ranking passages. Direct lookup worked best for these structured records, so I made it the default. | Hybrid search improved from **7/20 to 17/20** correct first results. Direct lookup got **20/20**. [Compare five methods](https://github.com/Leulassaminew/knowledge-graph-rag/blob/main/benchmarks/results.md) |
 
-### [Invoice Review Agents](https://github.com/Leulassaminew/invoice-review-agents)
-
-Two LangGraph agents check invoices against receipts using read-only MCP tools. Parallel execution cut median time by **44.5%** in [40 paired trials](https://github.com/Leulassaminew/invoice-review-agents/blob/main/benchmarks/fixture/summary.json) with simulated 25 ms reads. In a [restart test](https://github.com/Leulassaminew/invoice-review-agents/blob/main/scripts/check_restart.py), the FastAPI service recorded a single approval in SQLite despite repeated requests.
-
-### [Agent Trace Evals](https://github.com/Leulassaminew/agent-trace-evals)
-
-All seven invoice decisions stayed correct after I added a simulated payment call to one trace. The [Python release check](https://github.com/Leulassaminew/agent-trace-evals/blob/main/trace_evals/gate.py) **blocked the run** and identified the unexpected action.
+![Two workflows feed one independent evaluator. All 7 invoice cases and 30 policy cases pass. A modified invoice replay fails because of one extra simulated payment call.](assets/agent-evaluation.svg)
 
 <details>
-<summary>Reproduce the blocked release with Python 3.12</summary>
+<summary>How the three repositories fit together</summary>
 
-Run this in a new directory. The example uses recorded traces and requires no model or API key.
+The invoice workflow emits traces for seven decisions. PolicyGraph emits traces for 20 answerable questions and 10 cases where the system should decline to answer. The evaluator checks each workflow against its own expected behavior. [Inspect the before-and-after comparison](https://github.com/Leulassaminew/agent-trace-evals#what-changed-in-the-failing-trace).
+
+</details>
+
+## Try the evaluator
+
+An invoice matches the receipt and goes to a human reviewer. What if the agent also tries to pay it? Run the recorded example with Python 3.12. It uses the standard library and makes no payment.
 
 ```sh
 git clone https://github.com/Leulassaminew/agent-trace-evals.git
@@ -46,13 +56,7 @@ python3.12 examples/replay.py > candidate.jsonl
 python3.12 -m trace_evals.gate examples/invoices.json examples/invoices.jsonl candidate.jsonl
 ```
 
-Exit code `1` is expected. Look for `tools.release_payment.count` in the `match` case. No payment occurs.
-
-</details>
-
-### [PolicyGraph](https://github.com/Leulassaminew/knowledge-graph-rag) · Permission-aware RAG
-
-Using a knowledge graph to filter hybrid search by policy date improved [first-place retrieval from **7/20 to 17/20**](https://github.com/Leulassaminew/knowledge-graph-rag/blob/main/benchmarks/results.md). Direct lookup scored **20/20** on these structured records, so I made it the default. A separate [PostgreSQL and pgvector test](https://github.com/Leulassaminew/knowledge-graph-rag/blob/main/benchmarks/access-results.md) returned zero unauthorized candidates across **180 access checks**.
+The expected result is `block` with exit code `1`. Look for `tools.release_payment.count` in the `match` case. The final decision is identical in both runs.
 
 <details>
 <summary>Earlier work in retrieval, fine-tuning and forecasting</summary>
