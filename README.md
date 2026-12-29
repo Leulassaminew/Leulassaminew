@@ -2,33 +2,43 @@
 
 **Senior AI Engineer · Multi-agent systems, enterprise automation and LLM evaluation**
 
-I build AI agents that automate work across business systems. I lead technical delivery and write the Python services, MCP tools and React interfaces that let people check the evidence behind an answer.
+I lead teams building AI agents that work across business systems. I design how agents delegate tasks, what they can change and how people can verify their decisions. I also write the Python services, MCP tools and React interfaces behind those workflows.
 
 7+ years of professional experience · Addis Ababa, Ethiopia (UTC+3) · Open to remote work and relocation
 
-[LinkedIn](https://www.linkedin.com/in/leul-assaminew/) · [Email](mailto:leulassaminew98@gmail.com) · [Explore the code](#public-projects) · [Run a failure case](#try-the-evaluator)
+[LinkedIn](https://www.linkedin.com/in/leul-assaminew/) · [Email](mailto:leulassaminew98@gmail.com) · [Production work](#production-work) · [Public projects](#public-projects)
 
-## Selected work
+## [TraceDesk](https://github.com/Leulassaminew/trace-desk) · Reviewing an AI agent before release
 
-### [Leading a multi-agent platform in production](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)
+**Seven correct answers. One blocked release.** In this simulated invoice review, the agent returns the right decision every time. One replay also shows a payment call that a read-only agent should never make.
 
-I led development of a conversational platform that automated sales audits across business systems. The team used the findings to prepare proposals and win new clients.
+I built TraceDesk to make that failure easy to investigate. Reviewers can compare tool calls side by side, inspect the evidence and record a decision. The FastAPI service blocks approval when a check fails and prevents a second decision from overwriting the first.
 
-- **Architecture.** I built the orchestration layer in Python and FastAPI. A knowledge graph connects records across sources, and a semantic layer gives agents consistent definitions for business metrics.
-- **Reliability.** I built an evaluation harness to trace conflicting answers to source records, tool calls or generated text. I turned recurring failures into regression tests.
-- **Delivery.** I mentored engineers, built reusable Claude Code skills and reviewed code from multiple agents working in parallel.
+[![Twenty-second TraceDesk walkthrough showing how a payment call, missing receipt and incorrect decision each block a release.](assets/tracedesk.gif)](https://github.com/Leulassaminew/trace-desk)
 
-[Read how I handled conflicting answers, permissions and latency →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)
+[Run locally](https://github.com/Leulassaminew/trace-desk#run-locally) · [Architecture](https://github.com/Leulassaminew/trace-desk#architecture) · [Review the tests](https://github.com/Leulassaminew/trace-desk/blob/main/tests/test_workflow.py)
 
-### [Morpheus AI](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · Atchai team project
+## Production work
 
-I built task routing and structured handoffs between specialist agents. I integrated language models, embedding-based retrieval and tool calls so a specialist could pass supporting evidence along with its result. I tested delegation, context transfer and tool permissions to isolate where a multi-step request went wrong.
+### [CoolAI Chip · Enterprise multi-agent architecture](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)
 
-[Read about my contribution →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · [Atchai’s public project context](https://www.atchai.com/ai-consulting)
+I led technical delivery and mentored engineers building a conversational AI platform. We automated sales audits across business systems so teams could turn verified findings into proposals faster and win new clients.
+
+When two interfaces gave different figures for the same question, I built an evaluation tool to trace the discrepancy to the source records, tool calls or generated explanation. I also built a knowledge graph to connect records and a semantic layer to give agents consistent definitions for business metrics.
+
+[Read how I handled permissions, performance and reliability](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)
+
+### [Morpheus AI · Specialist agent orchestration](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · Atchai
+
+I built task routing and structured handoffs so specialists could pass the evidence behind a result to the next agent. I connected language models to embedding-based search and tools, then tested each handoff to distinguish routing errors from missing context or permission failures.
+
+[Explore my contribution](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · [Atchai’s public project context](https://www.atchai.com/ai-consulting)
+
+Both case studies describe my contributions at a high level. Company code, customer data and internal measurements remain private.
 
 ## Public projects
 
-I built two workflows and an independent evaluator that checks both. These projects run locally on synthetic data. Each includes tests and a reproducible example.
+I built the following projects independently using synthetic data. TraceDesk connects the invoice workflow to the evaluator. PolicyGraph uses the same evaluator to check whether answers cite the right policy.
 
 | Project | Engineering decision | Inspect the result |
 | --- | --- | --- |
@@ -36,16 +46,17 @@ I built two workflows and an independent evaluator that checks both. These proje
 | [Agent Trace Evals](https://github.com/Leulassaminew/agent-trace-evals) | I checked the actions an agent took as well as the answer it returned. | **7 correct decisions, 1 blocked release** after an extra simulated payment call. [Check the rule](https://github.com/Leulassaminew/agent-trace-evals/blob/main/trace_evals/checks.py) |
 | [PolicyGraph](https://github.com/Leulassaminew/knowledge-graph-rag) | I resolved the applicable policy version before ranking passages. Direct lookup worked best for these structured records, so I made it the default. | Hybrid search improved from **7/20 to 17/20** correct first results. Direct lookup got **20/20**. [Compare five methods](https://github.com/Leulassaminew/knowledge-graph-rag/blob/main/benchmarks/results.md) |
 
-![Two workflows feed one independent evaluator. All 7 invoice cases and 30 policy cases pass. A modified invoice replay fails because of one extra simulated payment call.](assets/agent-evaluation.svg)
-
 <details>
-<summary>How the three repositories fit together</summary>
+<summary>How I test both workflows with one evaluator</summary>
+
+![Two workflows feed one independent evaluator. All 7 invoice cases and 30 policy cases pass. A modified invoice replay fails because of one extra simulated payment call.](assets/agent-evaluation.svg)
 
 The invoice workflow emits traces for seven decisions. PolicyGraph emits traces for 20 answerable questions and 10 cases where the system should decline to answer. The evaluator checks each workflow against its own expected behavior. [Inspect the before-and-after comparison](https://github.com/Leulassaminew/agent-trace-evals#what-changed-in-the-failing-trace).
 
 </details>
 
-## Try the evaluator
+<details>
+<summary>Reproduce the blocked release with Python</summary>
 
 An invoice matches the receipt and goes to a human reviewer. What if the agent also tries to pay it? Run the recorded example with Python 3.12. It uses the standard library and makes no payment.
 
@@ -57,6 +68,8 @@ python3.12 -m trace_evals.gate examples/invoices.json examples/invoices.jsonl ca
 ```
 
 The expected result is `block` with exit code `1`. Look for `tools.release_payment.count` in the `match` case. The final decision is identical in both runs.
+
+</details>
 
 <details>
 <summary>Earlier work in retrieval, fine-tuning and forecasting</summary>
