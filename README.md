@@ -34,15 +34,17 @@ I lead teams building AI agents that work across business systems. I design how 
 
 [See how the models and tools work together →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · [Public MORagents release](https://github.com/MorpheusAIs/MySuperAgent/tree/v0.1.0) · [Atchai](https://www.atchai.com/ai-consulting)
 
-## [TraceDesk](https://github.com/Leulassaminew/trace-desk) · Reviewing an AI agent before release
+## [TraceDesk](https://github.com/Leulassaminew/trace-desk) · Agent evaluation and release review
 
-**Seven correct answers. One blocked release.** In this simulated invoice review, the agent returns the right decision every time. One replay also shows a payment call that a read-only agent should never make.
+[![TraceDesk. Agent evaluation through replay and review.](assets/tracedesk.png)](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md)
 
-I built TraceDesk to make that failure easy to investigate. Reviewers can compare tool calls side by side, inspect the evidence and record a decision. The FastAPI service blocks approval when a check fails and prevents a second decision from overwriting the first.
+**Seven correct answers. One blocked release.** In a simulated invoice review, a read-only agent returns the right decision every time. One replay also contains an unauthorized payment call. I built TraceDesk so a reviewer can pinpoint that call and see why approval was blocked.
 
-[![Twenty-second TraceDesk walkthrough showing how a payment call, missing receipt and incorrect decision each block a release.](assets/tracedesk.gif)](https://github.com/Leulassaminew/trace-desk)
+- **Controlled replay.** I connected a LangGraph invoice workflow to a Python evaluator that checks tool calls, evidence and outcomes independently. Changing one event at a time isolates the cause of a failure.
+- **Review interface.** I streamed progress from FastAPI to a React and TypeScript workspace where reviewers can compare traces side by side and inspect the failed check.
+- **Approval safeguards.** I enforced the stored verdict inside a SQLite transaction. When two reviewers submitted competing decisions in a test, only one was saved.
 
-[Run locally](https://github.com/Leulassaminew/trace-desk#run-locally) · [Architecture](https://github.com/Leulassaminew/trace-desk#architecture) · [Review the tests](https://github.com/Leulassaminew/trace-desk/blob/main/tests/test_workflow.py)
+[Watch the 20-second walkthrough →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md#follow-the-failure) · [Run locally](https://github.com/Leulassaminew/trace-desk#run-locally) · [Review the tests](https://github.com/Leulassaminew/trace-desk/blob/main/tests/test_workflow.py)
 
 ## Public projects
 
