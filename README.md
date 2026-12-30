@@ -8,6 +8,26 @@ I lead teams building AI agents that work across business systems. I design how 
 
 [LinkedIn](https://www.linkedin.com/in/leul-assaminew/) · [Email](mailto:leulassaminew98@gmail.com) · [Production work](#production-work) · [Public projects](#public-projects)
 
+## Production work
+
+### [CoolAI Chip](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md) · Multi-agent reporting and sales automation
+
+**I led engineering delivery** for a conversational platform that brings search, social and display advertising data into one workflow. A team can ask why performance changed, check the figures and revise a report without rebuilding it.
+
+- I built the Python and FastAPI orchestration layer, MCP tools and a knowledge graph that connects records across platforms. Shared metric definitions keep comparisons consistent.
+- I automated sales audits with parallel specialist agents. Teams used the findings to prepare proposals faster and win new clients.
+- When two interfaces disagreed, I built an evaluator that traced the difference to source records, tool results or generated text.
+
+[See the architecture and follow a reporting request](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md) · [COOL AI](https://cool.co/cool-ai/)
+
+### [Morpheus AI](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · Specialist agents for decentralized AI at Atchai
+
+[Morpheus](https://mor.org/about) connects users with independent AI compute providers. **On the Atchai team, I worked on the application people interact with.** I built a PDF retrieval agent using embeddings and local inference, added conversational memory for market questions and improved the way a swap agent handles balances, quotes and transaction status.
+
+One engineering challenge tied those features together. An agent should remember the asset in a follow-up question and clear a stale amount after a failed balance check. I worked on both behaviors and integrated the agents in Docker.
+
+[Explore the three agents and my contribution](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · [Atchai’s work with Morpheus](https://www.atchai.com/ai-consulting)
+
 ## [TraceDesk](https://github.com/Leulassaminew/trace-desk) · Reviewing an AI agent before release
 
 **Seven correct answers. One blocked release.** In this simulated invoice review, the agent returns the right decision every time. One replay also shows a payment call that a read-only agent should never make.
@@ -17,24 +37,6 @@ I built TraceDesk to make that failure easy to investigate. Reviewers can compar
 [![Twenty-second TraceDesk walkthrough showing how a payment call, missing receipt and incorrect decision each block a release.](assets/tracedesk.gif)](https://github.com/Leulassaminew/trace-desk)
 
 [Run locally](https://github.com/Leulassaminew/trace-desk#run-locally) · [Architecture](https://github.com/Leulassaminew/trace-desk#architecture) · [Review the tests](https://github.com/Leulassaminew/trace-desk/blob/main/tests/test_workflow.py)
-
-## Production work
-
-### [CoolAI Chip · Enterprise multi-agent architecture](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)
-
-I led technical delivery and mentored engineers building a conversational AI platform. We automated sales audits across business systems so teams could turn verified findings into proposals faster and win new clients.
-
-When two interfaces gave different figures for the same question, I built an evaluation tool to trace the discrepancy to the source records, tool calls or generated explanation. I also built a knowledge graph to connect records and a semantic layer to give agents consistent definitions for business metrics.
-
-[Read how I handled permissions, performance and reliability](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)
-
-### [Morpheus AI · Specialist agent orchestration](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · Atchai
-
-I built task routing and structured handoffs so specialists could pass the evidence behind a result to the next agent. I connected language models to embedding-based search and tools, then tested each handoff to distinguish routing errors from missing context or permission failures.
-
-[Explore my contribution](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · [Atchai’s public project context](https://www.atchai.com/ai-consulting)
-
-Both case studies describe my contributions at a high level. Company code, customer data and internal measurements remain private.
 
 ## Public projects
 

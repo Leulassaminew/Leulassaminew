@@ -1,39 +1,60 @@
-[Leul Assaminew](../README.md) / Production engineering
+[Leul Assaminew](../README.md) / [the COOL Co](https://cool.co/cool-ai/)
 
-# Leading a multi-agent platform in production
+# CoolAI Chip | From a cross-channel question to a report
 
-**My role** · Senior AI Engineer, technical delivery and mentoring
+**Senior AI Engineer · Technical delivery, architecture and mentoring**
 
-I led development of a conversational platform that lets people ask questions across business systems, check the evidence behind an answer and act within their permissions. One of the most useful applications was automating sales audits. The team could build proposals from verified findings without reconciling records by hand. Those proposals helped win new clients.
+I led development of a conversational platform for advertising teams. A user can ask what changed across channels, drill into the figures and turn the findings into a report. I also helped automate sales audits so teams could prepare proposals faster. Those proposals helped win new clients.
 
-## When two interfaces give different answers
+## How a question becomes a report
 
-A user asking the same question in two places should be able to understand why the figures differ. I needed to tell whether the problem came from the records, the calculation or the model’s explanation.
+> Why did the cost per lead rise last month? Break it down by channel and update the summary.
 
-| Question I needed to answer | What I built |
+This example shows why I separated the work of finding evidence, interpreting it and changing a document. A user can have access to the figures while another person owns the report.
+
+```mermaid
+flowchart TD
+    A["Dashboard or assistant plugin"] --> B["Python and FastAPI orchestrator"]
+    B --> C["Analytics agent"]
+    B --> D["Planning and audit agents"]
+    C --> E["Permission checks and MCP tools"]
+    D --> E
+    E --> F["Shared metrics and linked accounts"]
+    F --> G["Search, social and display data"]
+    G --> H["Findings with source figures"]
+    H --> I["Interactive report"]
+    I --> J["Authorized section edit"]
+```
+
+*Conceptual view of the user workflow. The production implementation and customer data are private.*
+
+| Engineering decision | What it enables |
 | --- | --- |
-| Are both agents looking at the same thing? | A knowledge graph that connects records for the same entity across sources. |
-| Are they calculating the same metric? | A semantic layer that gives agents shared business definitions. |
-| Did the answer preserve the underlying figures? | An evaluation harness that compares answers across interfaces and traces differences back through tool calls to source data. |
+| **Route by intent.** I built the orchestration layer and reusable plugin skills so specialists can share context across tool calls. | A follow-up like “show just the social channels” keeps the original question in scope. |
+| **Resolve identity before calculating.** A knowledge graph connects account and campaign records across sources. A semantic layer gives the agents shared metric definitions. | Users can compare channels using the same definition and inspect which records contributed to a number. |
+| **Separate reads from changes.** Model Context Protocol (MCP) tools check access for the requested operation. | A user can inspect performance without gaining permission to change a campaign or edit a report. |
+| **Preserve the rest of the document.** I built React and TypeScript interactions for follow-up questions and targeted edits. | An authorized reviewer can update a conclusion without regenerating the sections the team has already approved. |
 
-This gave me a way to isolate a failure before changing a prompt. When a problem recurred, I turned it into a regression test at the step that failed.
+## Making sales audits faster
 
-## Giving users control
+I broke a manual audit into independent checks that agents could run in parallel. The team could review the findings together, inspect supporting figures and reuse the analysis in a proposal. That shortened the path from account review to a client conversation.
 
-I built the orchestration layer in Python and FastAPI and connected specialists to business systems through Model Context Protocol (MCP) tools. I separated permission to inspect a result from permission to change the record behind it.
+I profiled tool latency, batched searches and parallelized independent calls. I also added recovery for long conversations when tool results exceeded the model’s context window.
 
-On the frontend, I built React and TypeScript workflows that let users review evidence and ask follow-up questions in the same dashboard. For document editing, users could revise a single section while keeping the rest of their work intact.
+## Diagnosing conflicting answers
 
-## Making the platform faster to use and easier to change
+When the dashboard and conversational interface gave different figures, I built an evaluation harness that compared the answers at three points.
 
-I profiled the time spent waiting on tools, batched searches and ran independent calls in parallel to reduce response time. I also added recovery logic for long conversations when tool output exceeded the model’s context window.
+1. **Source records.** Did both requests refer to the same accounts, dates and metrics?
+2. **Tool results.** Did the tools return the same figures for that scope?
+3. **Generated text.** Did the explanation preserve the values the tools returned?
 
-I led technical delivery and mentored engineers. I built reusable Claude Code skills, supervised multiple coding agents in parallel and reviewed their code. Regression tests covered permission boundaries and changes in agent behavior.
+That let me isolate where the answers diverged and turn the failure into a regression test. I used those tests when reviewing changes and mentoring engineers on the team.
 
-## Related code you can inspect
+## Related public code
 
-These are independent projects using synthetic data. The production code, customer records and internal measurements remain private.
+I built these independent examples with synthetic data so reviewers can inspect the engineering decisions.
 
-- [Invoice Review Agents](https://github.com/Leulassaminew/invoice-review-agents/blob/main/review/flow.py) shows parallel evidence collection followed by a single decision in code.
-- [Agent Trace Evals](https://github.com/Leulassaminew/agent-trace-evals/blob/main/tests/test_gate.py) shows how an apparently correct answer can conceal a tool-use regression.
-- [PolicyGraph](https://github.com/Leulassaminew/knowledge-graph-rag/blob/main/docs/design.md) shows how the identity and effective date of a record change which evidence applies.
+- [TraceDesk](https://github.com/Leulassaminew/trace-desk) shows how to compare tool calls and review a release.
+- [Invoice Review Agents](https://github.com/Leulassaminew/invoice-review-agents/blob/main/review/flow.py) runs independent evidence checks in parallel.
+- [PolicyGraph](https://github.com/Leulassaminew/knowledge-graph-rag/blob/main/docs/design.md) demonstrates why identity and dates matter when selecting evidence.
