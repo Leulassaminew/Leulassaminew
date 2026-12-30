@@ -1,55 +1,66 @@
 [Leul Assaminew](../README.md) / [the COOL Co](https://cool.co/cool-ai/)
 
-# CoolAI Chip | From a cross-channel question to a report
+# CoolAI Chip | From a business question to a verified report
+
+![CoolAI Chip. Multi-agent analytics, knowledge graphs and MCP.](../assets/coolai-chip.png)
 
 **Senior AI Engineer · Technical delivery, architecture and mentoring**
 
-I led development of a conversational platform for advertising teams. A user can ask what changed across channels, drill into the figures and turn the findings into a report. I also helped automate sales audits so teams could prepare proposals faster. Those proposals helped win new clients.
+I led development of a conversational platform that helps advertising teams investigate performance across search, social and display channels. I built the services that coordinate specialist agents, the tools they use to gather evidence and the dashboard workflows people use to review their work.
 
-## How a question becomes a report
+For sales teams, that meant one investigation could support an audit, a presentation and a client proposal. Automating the checks helped the team move faster and win new clients.
 
-> Why did the cost per lead rise last month? Break it down by channel and update the summary.
+## Why two accurate numbers can still produce the wrong report
 
-This example shows why I separated the work of finding evidence, interpreting it and changing a document. A user can have access to the figures while another person owns the report.
+> Why did our cost per lead rise last month? Show the breakdown by channel and update the summary.
+
+Consider a simplified example. One channel spends $100 for 10 leads. Another spends $900 for 30 leads. Averaging their individual costs per lead gives $20. Dividing total spend by total leads gives **$25 per lead**. Both channel figures were accurate. The aggregation changed the answer.
+
+I designed a shared semantic layer so agents could use a consistent definition for each metric. A knowledge graph connects the underlying records across platforms, helping the system identify which accounts and campaigns belong in the comparison.
+
+*The figures above illustrate the engineering problem. The diagrams are conceptual and contain no customer data or internal service names.*
+
+## How the work is divided
 
 ```mermaid
 flowchart TD
-    A["Dashboard or assistant plugin"] --> B["Python and FastAPI orchestrator"]
-    B --> C["Analytics agent"]
-    B --> D["Planning and audit agents"]
-    C --> E["Permission checks and MCP tools"]
-    D --> E
-    E --> F["Shared metrics and linked accounts"]
-    F --> G["Search, social and display data"]
-    G --> H["Findings with source figures"]
-    H --> I["Interactive report"]
-    I --> J["Authorized section edit"]
+    U["Dashboard or assistant plugin"] --> O["Python and FastAPI orchestrator"]
+    O --> A["Analytics"]
+    O --> B["Sales audit"]
+    O --> C["Campaign planning"]
+    A & B & C --> T["Scoped MCP tools"]
+    T --> K["Linked accounts and shared metric definitions"]
+    K --> D["Search, social and display data"]
+    D --> R["Findings with supporting figures"]
+    R --> V["Review in the dashboard"]
+    V --> P{"Write permission?"}
+    P -->|Yes| E["Apply the requested edit"]
+    P -->|No| F["Keep the report read-only"]
 ```
 
-*Conceptual view of the user workflow. The production implementation and customer data are private.*
+| Design decision | What I implemented | What the team gains |
+| --- | --- | --- |
+| Route a conversation across specialists | I built Python orchestration and reusable plugin skills around Model Context Protocol (MCP) tools. I kept relevant context available across calls. | A follow-up such as “just the social channels” can narrow an analysis without restarting it. |
+| Make multi-platform data comparable | I connected related records, defined shared business metrics and validated structured inputs before analysis. | Teams can check which records and definitions contributed to a figure. |
+| Separate inspection from action | I scoped read and write operations independently and built targeted editing in React and TypeScript. | A reviewer can inspect the evidence. An authorized editor can revise one section without regenerating approved work. |
 
-| Engineering decision | What it enables |
+## Making an audit faster without hiding missing evidence
+
+I profiled how long agents spent waiting for tools. Some checks needed the same source data, while others could run independently. I batched searches, reused common reads and ran independent checks in parallel.
+
+I also worked on failure handling. If a source was unavailable, the team needed to see which check was incomplete and retain the results that did succeed. For lengthy conversations, I added recovery when large tool responses exceeded the model’s context window.
+
+## Finding where an answer first goes wrong
+
+When a dashboard and an assistant returned conflicting figures, I built an evaluation harness to compare them at three points.
+
+| Check | Question |
 | --- | --- |
-| **Route by intent.** I built the orchestration layer and reusable plugin skills so specialists can share context across tool calls. | A follow-up like “show just the social channels” keeps the original question in scope. |
-| **Resolve identity before calculating.** A knowledge graph connects account and campaign records across sources. A semantic layer gives the agents shared metric definitions. | Users can compare channels using the same definition and inspect which records contributed to a number. |
-| **Separate reads from changes.** Model Context Protocol (MCP) tools check access for the requested operation. | A user can inspect performance without gaining permission to change a campaign or edit a report. |
-| **Preserve the rest of the document.** I built React and TypeScript interactions for follow-up questions and targeted edits. | An authorized reviewer can update a conclusion without regenerating the sections the team has already approved. |
+| Input scope | Did both requests refer to the same accounts, time period and metric? |
+| Tool behavior | Which calls ran, and did they return the same figures for that scope? |
+| Generated answer | Did the written explanation preserve the values returned by the tools? |
 
-## Making sales audits faster
-
-I broke a manual audit into independent checks that agents could run in parallel. The team could review the findings together, inspect supporting figures and reuse the analysis in a proposal. That shortened the path from account review to a client conversation.
-
-I profiled tool latency, batched searches and parallelized independent calls. I also added recovery for long conversations when tool results exceeded the model’s context window.
-
-## Diagnosing conflicting answers
-
-When the dashboard and conversational interface gave different figures, I built an evaluation harness that compared the answers at three points.
-
-1. **Source records.** Did both requests refer to the same accounts, dates and metrics?
-2. **Tool results.** Did the tools return the same figures for that scope?
-3. **Generated text.** Did the explanation preserve the values the tools returned?
-
-That let me isolate where the answers diverged and turn the failure into a regression test. I used those tests when reviewing changes and mentoring engineers on the team.
+I turned recurring discrepancies into regression tests at the step that failed. That gave engineers a concrete way to review changes to prompts, tools and permissions.
 
 ## Related public code
 

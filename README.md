@@ -10,23 +10,29 @@ I lead teams building AI agents that work across business systems. I design how 
 
 ## Production work
 
-### [CoolAI Chip](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md) · Multi-agent reporting and sales automation
+### [CoolAI Chip](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md) · Technical lead for a multi-agent advertising platform
 
-**I led engineering delivery** for a conversational platform that brings search, social and display advertising data into one workflow. A team can ask why performance changed, check the figures and revise a report without rebuilding it.
+[![CoolAI Chip. Multi-agent analytics with knowledge graphs and MCP.](assets/coolai-chip.png)](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)
 
-- I built the Python and FastAPI orchestration layer, MCP tools and a knowledge graph that connects records across platforms. Shared metric definitions keep comparisons consistent.
-- I automated sales audits with parallel specialist agents. Teams used the findings to prepare proposals faster and win new clients.
-- When two interfaces disagreed, I built an evaluator that traced the difference to source records, tool results or generated text.
+**I led delivery and mentored engineers** building a conversational platform for cross-channel reporting, campaign planning and sales audits. Teams could investigate a change in performance, check the figures and use the findings in proposals that helped win new clients.
 
-[See the architecture and follow a reporting request](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md) · [COOL AI](https://cool.co/cool-ai/)
+- **Agent orchestration.** I built Python and FastAPI services that route tasks to specialists. Independent checks run in parallel, and a failed lookup can be flagged while the rest of the audit continues.
+- **Consistent reporting.** I linked account records in a knowledge graph and defined metrics in a shared semantic layer. When two interfaces disagreed, I traced the difference through source records, MCP tool calls and the generated explanation.
+- **Controlled actions.** I separated read and write permissions and built React and TypeScript workflows for reviewing evidence and revising a single section of a report.
 
-### [Morpheus AI](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · Specialist agents for decentralized AI at Atchai
+[Explore the architecture and a reporting example →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md) · [COOL AI](https://cool.co/cool-ai/)
 
-[Morpheus](https://mor.org/about) connects users with independent AI compute providers. **On the Atchai team, I worked on the application people interact with.** I built a PDF retrieval agent using embeddings and local inference, added conversational memory for market questions and improved the way a swap agent handles balances, quotes and transaction status.
+### [Morpheus AI](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · Local AI agents at Atchai
 
-One engineering challenge tied those features together. An agent should remember the asset in a follow-up question and clear a stale amount after a failed balance check. I worked on both behaviors and integrated the agents in Docker.
+[![Morpheus AI. A laptop running local agents for documents, market data and swaps using Ollama and Docker.](assets/morpheus-ai.png)](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md)
 
-[Explore the three agents and my contribution](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · [Atchai’s work with Morpheus](https://www.atchai.com/ai-consulting)
+**I worked on the Atchai team building MORagents**, a desktop application for [Morpheus](https://mor.org/about). Users could question a PDF, look up market data and review a swap quote from one conversation. The team shipped installers for Windows, Intel Macs and Apple silicon Macs.
+
+- **Local function calling.** I worked on routing requests between specialists. The published build uses a quantized Functionary Small v2.4 model through llama.cpp to choose tools and supply structured arguments.
+- **Document intelligence.** I built the PDF agent, tuned chunking and embeddings, and integrated local inference. The stack combines PyMuPDF, LangChain, Nomic Embed Text, FAISS and Llama 3.1 through Ollama.
+- **Conversation state.** I added memory for market follow-ups and fixed how the swap agent handled stale inputs, insufficient balances and transaction status. The user retained control of signing.
+
+[See how the models and tools work together →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · [Public MORagents release](https://github.com/MorpheusAIs/MySuperAgent/tree/v0.1.0) · [Atchai](https://www.atchai.com/ai-consulting)
 
 ## [TraceDesk](https://github.com/Leulassaminew/trace-desk) · Reviewing an AI agent before release
 

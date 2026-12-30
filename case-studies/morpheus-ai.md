@@ -1,48 +1,65 @@
 [Leul Assaminew](../README.md) / [Atchai](https://www.atchai.com/ai-consulting)
 
-# Morpheus AI | Specialist agents for documents, markets and swaps
+# Morpheus AI | Running specialist agents on a personal computer
+
+![Morpheus AI. A laptop running local agents for documents, market data and swaps using Ollama and Docker.](../assets/morpheus-ai.png)
 
 **Senior AI/ML Engineer · Atchai team contribution**
 
-I worked on a local application where people could ask questions about a PDF, follow changes in a market and review a swap quote in a chat interface. I built the document retrieval agent and contributed to the market data and swap agents, task routing and the way the application retained context between requests.
+At [Atchai](https://www.atchai.com/ai-consulting), I worked on MORagents, a local application for the [Morpheus AI](https://mor.org/about) ecosystem. A person could ask a question about a PDF, look up a live market metric or request a swap quote from one chat interface.
 
-## Where this fits in decentralized AI
+I built the document retrieval agent, integrated it with the other agents in Docker, and worked on routing, market data conversations and the swap workflow. Two design questions came up repeatedly. Which model should handle each step? What information should survive into the next turn?
 
-[Morpheus](https://mor.org/about) is an open-source network where independent compute providers can offer AI model inference. Its [compute node documentation](https://github.com/MorpheusAIs/Docs/blob/main/%21KEYDOCS%20README%20FIRST%21/Compute%20Providers/Compute%20Node/Intro%20to%20Morpheus%20Compute%20Node.md) describes how a request reaches a provider running a model.
+## Different models for different jobs
 
-My work at [Atchai](https://www.atchai.com/ai-consulting) was at the application layer. We built agents that could use a model, choose tools and return results for a person to review. Our local setup let us run the agents and the web interface together using Docker.
+The [public v0.1.0 implementation](https://github.com/MorpheusAIs/MySuperAgent/tree/v0.1.0/submodules/moragents_dockers) shows how the team divided the work across local models.
 
-## What I built
-
-| User task | My contribution | Why it matters |
+| Task | Model and runtime | Why the separation matters |
 | --- | --- | --- |
-| **Ask about an uploaded PDF** | I implemented a retrieval-augmented generation (RAG) agent, worked on PDF extraction, adjusted chunk size and changed the embedding model. I integrated local inference through Ollama. | The agent could retrieve relevant passages for a question while keeping the model input manageable. |
-| **Ask a follow-up about market data** | I added conversation history to the data agent and corrected how it handled queries about total value locked in a protocol. | Users could narrow a question without restating all the context. A market metric could come from a data tool instead of model memory. |
-| **Prepare a swap for review** | I worked on amount handling, balance checks, unavailable quotes and the state retained between turns. | A missing input or failed quote could be handled before a user reviewed and signed a transaction. |
-| **Check the outcome** | I added transaction status updates and surfaced the transaction hash in the interface. | Users could distinguish a quote from a submitted transaction and look up the outcome independently. |
+| Choose a specialist and call a function | **MeetKai Functionary Small v2.4**, quantized to four bits in GGUF format and loaded with **llama.cpp** | A compact model could select a function and return structured arguments. The application could inspect the selected operation before calling a tool. |
+| Find evidence in a PDF | **Nomic Embed Text** via **Ollama**, with a local **FAISS** index | The agent could search by meaning and retrieve a small set of passages for each question. |
+| Answer from the retrieved text | **Llama 3.1** via **Ollama**, integrated with **LangChain** | The language model received the question with relevant passages, keeping the amount of document text sent to the model manageable. |
 
-## The hard part was knowing what to remember
+[Model configuration](https://github.com/MorpheusAIs/MySuperAgent/blob/v0.1.0/submodules/moragents_dockers/agents/src/config.py) · [Model loading and sharing](https://github.com/MorpheusAIs/MySuperAgent/blob/v0.1.0/submodules/moragents_dockers/agents/src/app.py) · [Delegation logic](https://github.com/MorpheusAIs/MySuperAgent/blob/v0.1.0/submodules/moragents_dockers/agents/src/delegator.py)
 
-If someone asks about an asset and then says “what about last week?”, remembering the asset makes the agent useful. If a swap fails a balance check, carrying the previous amount into the next request can be a mistake.
-
-I worked on both sides of that problem. I added conversational memory for follow-up questions and corrected how the swap agent cleared stale context after an unsuccessful balance check. I also built structured handoffs and tested which specialist received the task, what information it inherited and which tools it could use.
+## From a chat message to a tool result
 
 ```mermaid
 flowchart TD
-    Q["User request"] --> R["Route task and pass relevant context"]
-    R --> P["Document agent"]
-    R --> M["Market data agent"]
-    R --> S["Swap agent"]
-    P --> E["Retrieve PDF passages"]
-    M --> F["Query a market data source"]
-    S --> G["Check inputs and request a quote"]
-    G --> H["User reviews and signs in wallet"]
-    H --> I["Show transaction status"]
+    C["Chat on the user's computer"] --> D["Delegator and Functionary"]
+    D --> P["PDF agent"]
+    D --> M["Market data agent"]
+    D --> S["Swap agent"]
+    P --> V["Nomic embeddings and FAISS"]
+    V --> L["Llama 3.1 answers from passages"]
+    M --> A["Live data from external APIs"]
+    S --> B["Check inputs and request a quote"]
+    B --> U["User reviews and signs in wallet"]
+    U --> T["Display transaction status"]
 ```
 
-*Conceptual view of the application. Signing remains with the user.*
+*Three workflows I contributed to. The models run locally. Market data, quotes and blockchain operations require network connections.*
 
-## Explore further
+### Document retrieval
 
-- [Morpheus public agent platform](https://github.com/MorpheusAIs/MySuperAgent) gives broader project context. The Atchai team repository remains private.
-- [Agent Trace Evals](https://github.com/Leulassaminew/agent-trace-evals) is my independent example of checking tool permissions and agent behavior using synthetic data.
+I worked on extraction, chunking, embedding selection and local model integration. The [released PDF agent](https://github.com/MorpheusAIs/MySuperAgent/blob/v0.1.0/submodules/moragents_dockers/agents/src/rag_agent/src/agent.py) parses a PDF with PyMuPDF, splits it into overlapping passages and indexes the embeddings. For each question it retrieves up to seven passages before generating the answer.
+
+The engineering trade-off was how much text to retain. Long passages consume model context. Very short ones can separate a condition from the sentence it qualifies. Adjusting chunk size and overlap gave me control over that boundary without changing the generation model.
+
+### Market data and conversational memory
+
+I added conversation history and corrected how the agent handled queries about total value locked. The application could use tools backed by CoinGecko and DefiLlama for current figures. If a user followed “What is the price of this asset?” with “And its market cap?”, the agent needed to keep the asset and change the metric.
+
+### Quote handling and user control
+
+A swap calls for a different memory policy. After a failed balance check, reusing a previous amount could produce the wrong quote. I corrected how the agent cleared stale state, handled missing inputs and reported unavailable quotes. I also added transaction status updates and exposed the transaction hash so users could verify the outcome after signing.
+
+## Making local inference practical
+
+The team packaged the web interface and agent services with Docker. The application shared model instances across specialists, avoiding a separate model load for every agent. I contributed to container integration and platform-specific setup for the document service.
+
+The [MORagents v0.1.0 installation guide](https://github.com/MorpheusAIs/MySuperAgent/blob/v0.1.0/README.md) documents **Windows x86-64**, **Intel Macs** and **Apple silicon Macs**. Hardware support varied across releases. The [broader Morpheus desktop project](https://mor.org/download) also published a Linux build.
+
+## How this relates to decentralized AI
+
+[Morpheus compute nodes](https://github.com/MorpheusAIs/Docs/blob/main/%21KEYDOCS%20README%20FIRST%21/Compute%20Providers/Compute%20Node/Intro%20to%20Morpheus%20Compute%20Node.md) connect users to independent inference providers. My contribution was at the application layer, where local models, documents, live data and user-approved actions come together.
