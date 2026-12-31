@@ -12,11 +12,11 @@ I lead teams building AI agents for business workflows. I design how agents shar
 
 ## Selected systems
 
-Choose a project to see its architecture and the decisions behind it.
+The CoolAI Chip overview covers my role and impact. The other projects include architecture walkthroughs.
 
 | Project | What I built | What changed for users |
 | --- | --- | --- |
-| **[CoolAI Chip](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)** | Led delivery of a production multi-agent analytics platform. Connected specialist agents to scoped MCP tools, a knowledge graph and shared metric definitions. | Sales teams used verified cross-platform audits in proposals that won new clients. |
+| **[CoolAI Chip](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)** | Led technical delivery and mentored engineers on a production AI product for advertising teams. | Teams spent less time on repetitive analysis and could check findings before client conversations. |
 | **[Morpheus AI](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md)** | Built the PDF agent on the Atchai team. Integrated local retrieval with FAISS and Ollama and contributed to specialist routing. | Windows and Mac users could search local documents, check live markets and review swap quotes in one conversation. |
 | **[TraceDesk](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md)** | Built a trace evaluator and React review interface. FastAPI checks the stored verdict before saving a decision in SQLite. | In a controlled test, the evaluator caught a prohibited payment call even though **all seven answers were correct**. [Inspect the test](https://github.com/Leulassaminew/trace-desk/blob/main/tests/test_workflow.py) |
 | **[SellArena](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/sellarena.md)** | Led AI engineering for a multilingual sales simulator. Designed a **32-factor model** separating buyer identity from changing emotions and pressure. | Reps could practice with adaptive buyers. Trainers could review each conversation against learning objectives. |
@@ -24,7 +24,7 @@ Choose a project to see its architecture and the decisions behind it.
 
 ## Three architecture decisions
 
-**When should an agent be allowed to act?** I separated read and write access in [Chip’s MCP tools](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md#how-the-work-is-divided). In [TraceDesk](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md#follow-the-failure), I made that boundary testable by replaying an extra tool call with the answer held constant.
+**Can a correct answer hide an unauthorized action?** In [TraceDesk](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md#follow-the-failure), I replayed a synthetic invoice review with one extra payment call. The answer stayed the same. Checking the agent’s actions caught the violation and blocked approval.
 
 **What should an agent remember?** A market follow-up needs the previous asset. A failed balance check can make an old amount unsafe to reuse. I handled these cases separately in [Morpheus](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md#market-data-and-conversational-memory). In [SellArena](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/sellarena.md#buyer-identity-and-session-state), a buyer can become more receptive while keeping the same priorities.
 
