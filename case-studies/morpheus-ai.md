@@ -2,13 +2,29 @@
 
 # Morpheus AI | Running specialist agents on a personal computer
 
-![Morpheus AI. A laptop running local agents for documents, market data and swaps using Ollama and Docker.](../assets/morpheus-ai.png)
-
 **Senior AI/ML Engineer · Atchai team contribution**
 
 At [Atchai](https://www.atchai.com/ai-consulting), I worked on MORagents, a local application for the [Morpheus AI](https://mor.org/about) ecosystem. A person could ask a question about a PDF, look up a live market metric or request a swap quote from one chat interface.
 
 I built the document retrieval agent, integrated it with the other agents in Docker, and worked on routing, market data conversations and the swap workflow. Two design questions came up repeatedly. Which model should handle each step? What information should survive into the next turn?
+
+## Architecture
+
+```mermaid
+flowchart TD
+    C["Desktop chat"] --> D["Functionary via llama.cpp"]
+    D --> P["PDF agent"]
+    D --> M["Market data agent"]
+    D --> S["Swap agent"]
+    P --> V["Nomic embeddings and FAISS"]
+    V --> L["Llama 3.1 via Ollama"]
+    M --> A["Live market APIs"]
+    S --> B["Validate inputs and get quote"]
+    B --> U["User reviews and signs in wallet"]
+    U --> T["Display transaction status"]
+```
+
+*The models run locally. Live data, quotes and blockchain operations require a network connection.*
 
 ## Different models for different jobs
 
@@ -23,22 +39,6 @@ The [public v0.1.0 implementation](https://github.com/MorpheusAIs/MySuperAgent/t
 [Model configuration](https://github.com/MorpheusAIs/MySuperAgent/blob/v0.1.0/submodules/moragents_dockers/agents/src/config.py) · [Model loading and sharing](https://github.com/MorpheusAIs/MySuperAgent/blob/v0.1.0/submodules/moragents_dockers/agents/src/app.py) · [Delegation logic](https://github.com/MorpheusAIs/MySuperAgent/blob/v0.1.0/submodules/moragents_dockers/agents/src/delegator.py)
 
 ## From a chat message to a tool result
-
-```mermaid
-flowchart TD
-    C["Chat on the user's computer"] --> D["Delegator and Functionary"]
-    D --> P["PDF agent"]
-    D --> M["Market data agent"]
-    D --> S["Swap agent"]
-    P --> V["Nomic embeddings and FAISS"]
-    V --> L["Llama 3.1 answers from passages"]
-    M --> A["Live data from external APIs"]
-    S --> B["Check inputs and request a quote"]
-    B --> U["User reviews and signs in wallet"]
-    U --> T["Display transaction status"]
-```
-
-*Three workflows I contributed to. The models run locally. Market data, quotes and blockchain operations require network connections.*
 
 ### Document retrieval
 

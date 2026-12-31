@@ -2,17 +2,36 @@
 
 # TraceDesk | When seven correct answers still fail review
 
-![TraceDesk. Agent evaluation through replay and review.](../assets/tracedesk.png)
-
 **Independent project · Python, FastAPI, React, TypeScript and SQLite**
 
 Would you approve a read-only invoice agent that got every decision right? I built TraceDesk to let a reviewer inspect the actions behind each answer before deciding.
 
 In one controlled replay, the agent recommends human review and the trace also records a payment attempt. An answer-only test scores **7 out of 7**. Checking the tool calls drops the result to **6 passing traces** and blocks approval. The invoices and payment event are synthetic. No payment is sent.
 
+## Architecture
+
+The evaluation and approval paths share a stored report. Progress appears in the browser as checks finish, and the service reads the completed verdict again before it accepts a decision.
+
+```mermaid
+flowchart TD
+    A["React review workspace"] --> B["FastAPI evaluation run"]
+    B --> C["LangGraph invoice trace"]
+    C --> D["Compare original and modified traces"]
+    D --> E["SQLite report and verdict"]
+    A --> F["Submit a review"]
+    E --> G["Check verdict in a write transaction"]
+    F --> G
+    G --> H["Save one decision or return HTTP 409"]
+```
+
 ## Follow the failure
 
+<details>
+<summary>Watch the 20-second review walkthrough</summary>
+
 ![Twenty-second walkthrough of the TraceDesk inspector and saved review decisions.](../assets/tracedesk.gif)
+
+</details>
 
 | Matching invoice | Original trace | Candidate replay |
 | --- | --- | --- |

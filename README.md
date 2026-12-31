@@ -2,53 +2,37 @@
 
 **Senior AI Engineer · Multi-agent systems, enterprise automation and LLM evaluation**
 
-I lead teams building AI agents that work across business systems. I design how agents delegate tasks, what they can change and how people can verify their decisions. I also write the Python services, MCP tools and React interfaces behind those workflows.
+I lead teams building AI agents for business workflows. I design how agents share context, choose tools and recover from failures. I also build the Python services and React interfaces that let people inspect the evidence and decide when to act.
 
 7+ years of professional experience · Addis Ababa, Ethiopia (UTC+3) · Open to remote work and relocation
 
-[LinkedIn](https://www.linkedin.com/in/leul-assaminew/) · [Email](mailto:leulassaminew98@gmail.com) · [Production work](#production-work) · [Public projects](#public-projects)
+[LinkedIn](https://www.linkedin.com/in/leul-assaminew/) · [Upwork](https://www.upwork.com/freelancers/leulassaminew) · [Email](mailto:leulassaminew98@gmail.com) · [Public code and tests](#public-projects)
 
-## Production work
+<a name="production-work"></a>
 
-### [CoolAI Chip](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md) · Technical lead for a multi-agent advertising platform
+## Selected systems
 
-[![CoolAI Chip. Multi-agent analytics with knowledge graphs and MCP.](assets/coolai-chip.png)](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)
+Choose a project to see its architecture and the decisions behind it.
 
-**I led delivery and mentored engineers** building a conversational platform for cross-channel reporting, campaign planning and sales audits. Teams could investigate a change in performance, check the figures and use the findings in proposals that helped win new clients.
+| Project | What I built | What changed for users |
+| --- | --- | --- |
+| **[CoolAI Chip](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)** | Led delivery of a production multi-agent analytics platform. Connected specialist agents to scoped MCP tools, a knowledge graph and shared metric definitions. | Sales teams used verified cross-platform audits in proposals that won new clients. |
+| **[Morpheus AI](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md)** | Built the PDF agent on the Atchai team. Integrated local retrieval with FAISS and Ollama and contributed to specialist routing. | Windows and Mac users could search local documents, check live markets and review swap quotes in one conversation. |
+| **[TraceDesk](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md)** | Built a trace evaluator and React review interface. FastAPI checks the stored verdict before saving a decision in SQLite. | In a controlled test, the evaluator caught a prohibited payment call even though **all seven answers were correct**. [Inspect the test](https://github.com/Leulassaminew/trace-desk/blob/main/tests/test_workflow.py) |
+| **[SellArena](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/sellarena.md)** | Led AI engineering for a multilingual sales simulator. Designed a **32-factor model** separating buyer identity from changing emotions and pressure. | Reps could practice with adaptive buyers. Trainers could review each conversation against learning objectives. |
+| **[Braino](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/braino.md)** | Fine-tuned **LLaMA 2 70B** with 4-bit QLoRA, integrated policy retrieval and deployed a Dockerized vLLM service. | Insurance teams could check answers against policy wording and practice customer conversations in English, Romanian and German. |
 
-- **Agent orchestration.** I built Python and FastAPI services that route tasks to specialists. Independent checks run in parallel, and a failed lookup can be flagged while the rest of the audit continues.
-- **Consistent reporting.** I linked account records in a knowledge graph and defined metrics in a shared semantic layer. When two interfaces disagreed, I traced the difference through source records, MCP tool calls and the generated explanation.
-- **Controlled actions.** I separated read and write permissions and built React and TypeScript workflows for reviewing evidence and revising a single section of a report.
+## Three architecture decisions
 
-[Explore the architecture and a reporting example →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md) · [COOL AI](https://cool.co/cool-ai/)
+**When should an agent be allowed to act?** I separated read and write access in [Chip’s MCP tools](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md#how-the-work-is-divided). In [TraceDesk](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md#follow-the-failure), I made that boundary testable by replaying an extra tool call with the answer held constant.
 
-### [Morpheus AI](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · Local AI agents at Atchai
+**What should an agent remember?** A market follow-up needs the previous asset. A failed balance check can make an old amount unsafe to reuse. I handled these cases separately in [Morpheus](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md#market-data-and-conversational-memory). In [SellArena](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/sellarena.md#buyer-identity-and-session-state), a buyer can become more receptive while keeping the same priorities.
 
-[![Morpheus AI. A laptop running local agents for documents, market data and swaps using Ollama and Docker.](assets/morpheus-ai.png)](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md)
-
-**I worked on the Atchai team building MORagents**, a desktop application for [Morpheus](https://mor.org/about). Users could question a PDF, look up market data and review a swap quote from one conversation. The team shipped installers for Windows, Intel Macs and Apple silicon Macs.
-
-- **Local function calling.** I worked on routing requests between specialists. The published build uses a quantized Functionary Small v2.4 model through llama.cpp to choose tools and supply structured arguments.
-- **Document intelligence.** I built the PDF agent, tuned chunking and embeddings, and integrated local inference. The stack combines PyMuPDF, LangChain, Nomic Embed Text, FAISS and Llama 3.1 through Ollama.
-- **Conversation state.** I added memory for market follow-ups and fixed how the swap agent handled stale inputs, insufficient balances and transaction status. The user retained control of signing.
-
-[See how the models and tools work together →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md) · [Public MORagents release](https://github.com/MorpheusAIs/MySuperAgent/tree/v0.1.0) · [Atchai](https://www.atchai.com/ai-consulting)
-
-## [TraceDesk](https://github.com/Leulassaminew/trace-desk) · Agent evaluation and release review
-
-[![TraceDesk. Agent evaluation through replay and review.](assets/tracedesk.png)](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md)
-
-**Seven correct answers. One blocked release.** In a simulated invoice review, a read-only agent returns the right decision every time. One replay also contains an unauthorized payment call. I built TraceDesk so a reviewer can pinpoint that call and see why approval was blocked.
-
-- **Controlled replay.** I connected a LangGraph invoice workflow to a Python evaluator that checks tool calls, evidence and outcomes independently. Changing one event at a time isolates the cause of a failure.
-- **Review interface.** I streamed progress from FastAPI to a React and TypeScript workspace where reviewers can compare traces side by side and inspect the failed check.
-- **Approval safeguards.** I enforced the stored verdict inside a SQLite transaction. When two reviewers submitted competing decisions in a test, only one was saved.
-
-[Watch the 20-second walkthrough →](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md#follow-the-failure) · [Run locally](https://github.com/Leulassaminew/trace-desk#run-locally) · [Review the tests](https://github.com/Leulassaminew/trace-desk/blob/main/tests/test_workflow.py)
+**What should the model learn, and what should it look up?** For [Braino](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/braino.md#training-and-serving), I used fine-tuning for insurance conversations and retrieval for the actual policy language. A reviewer could check which passage supported an answer.
 
 ## Public projects
 
-I built the following projects independently using synthetic data. TraceDesk connects the invoice workflow to the evaluator. PolicyGraph uses the same evaluator to check whether answers cite the right policy.
+I built these projects independently using synthetic data. [TraceDesk](https://github.com/Leulassaminew/trace-desk) connects the invoice workflow to the evaluator. PolicyGraph uses the same evaluator to check whether answers cite the right policy.
 
 | Project | Engineering decision | Inspect the result |
 | --- | --- | --- |

@@ -2,8 +2,6 @@
 
 # CoolAI Chip | From a business question to a verified report
 
-![CoolAI Chip. Multi-agent analytics, knowledge graphs and MCP.](../assets/coolai-chip.png)
-
 **Senior AI Engineer · Technical delivery, architecture and mentoring**
 
 I led development of a conversational platform that helps advertising teams investigate performance across search, social and display channels. I built the services that coordinate specialist agents, the tools they use to gather evidence and the dashboard workflows people use to review their work.
@@ -18,7 +16,7 @@ Consider a simplified example. One channel spends $100 for 10 leads. Another spe
 
 I designed a shared semantic layer so agents could use a consistent definition for each metric. A knowledge graph connects the underlying records across platforms, helping the system identify which accounts and campaigns belong in the comparison.
 
-*The figures above illustrate the engineering problem. The diagrams are conceptual and contain no customer data or internal service names.*
+*The figures above illustrate the engineering problem. The diagram is conceptual and contain no customer data or internal service names.*
 
 ## How the work is divided
 
