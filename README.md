@@ -12,17 +12,19 @@ I lead teams building AI agents for business workflows. I design how agents shar
 
 ## Selected systems
 
-The CoolAI Chip overview covers my role and impact. The other projects include architecture walkthroughs.
+Choose a project to explore the engineering decisions behind it. The Chip walkthrough uses fictional data to illustrate real capabilities.
 
 | Project | What I built | What changed for users |
 | --- | --- | --- |
-| **[CoolAI Chip](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)** | Led technical delivery and mentored engineers on a production AI product for advertising teams. | Teams spent less time on repetitive analysis and could check findings before client conversations. |
+| **[CoolAI Chip](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md)** | Led delivery of a production multi-agent platform. Designed a knowledge graph and shared metric definitions for cross-channel reporting. | Teams could check live campaign settings, investigate performance and turn verified findings into sales audits and proposals. |
 | **[Morpheus AI](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/morpheus-ai.md)** | Built the PDF agent on the Atchai team. Integrated local retrieval with FAISS and Ollama and contributed to specialist routing. | Windows and Mac users could search local documents, check live markets and review swap quotes in one conversation. |
 | **[TraceDesk](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md)** | Built a trace evaluator and React review interface. FastAPI checks the stored verdict before saving a decision in SQLite. | In a controlled test, the evaluator caught a prohibited payment call even though **all seven answers were correct**. [Inspect the test](https://github.com/Leulassaminew/trace-desk/blob/main/tests/test_workflow.py) |
 | **[SellArena](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/sellarena.md)** | Led AI engineering for a multilingual sales simulator. Designed a **32-factor model** separating buyer identity from changing emotions and pressure. | Reps could practice with adaptive buyers. Trainers could review each conversation against learning objectives. |
 | **[Braino](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/braino.md)** | Fine-tuned **LLaMA 2 70B** with 4-bit QLoRA, integrated policy retrieval and deployed a Dockerized vLLM service. | Insurance teams could check answers against policy wording and practice customer conversations in English, Romanian and German. |
 
-## Three architecture decisions
+## Four engineering decisions
+
+**Why did cost per lead rise if each channel’s rate stayed flat?** In [Chip’s reporting example](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md#why-the-blended-cost-rose), the mix of leads changes. I designed the [knowledge graph and semantic layer](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/enterprise-agents.md#how-i-used-a-knowledge-graph) so agents could agree on both the accounts to include and how to calculate the result.
 
 **Can a correct answer hide an unauthorized action?** In [TraceDesk](https://github.com/Leulassaminew/Leulassaminew/blob/main/case-studies/tracedesk.md#follow-the-failure), I replayed a synthetic invoice review with one extra payment call. The answer stayed the same. Checking the agent’s actions caught the violation and blocked approval.
 
